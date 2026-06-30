@@ -11,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Iterable, Optional
 
-from .models import Opportunity
+from .models import Opportunity, community_label, responses_label
 from .project import Project
 
 _ACTION_LABELS = {
@@ -80,9 +80,10 @@ def render_markdown(
         lines.append("")
         if o.resurfaced_reason:
             lines.append(f"- **♻️ Resurfaced:** {o.resurfaced_reason}")
-        lines.append(f"- **Subreddit / context:** r/{o.source_context}")
+        lines.append(f"- **Source:** {community_label(o.source, o.source_context)}")
         lines.append(f"- **URL:** {o.url}")
-        lines.append(f"- **Age:** {o.age_human}  |  **Comments:** {o.num_comments}  |  **Upvotes:** {o.source_score}")
+        lines.append(f"- **Age:** {o.age_human}  |  **{responses_label(o.source)}:** "
+                     f"{o.num_comments}  |  **Votes:** {o.source_score}")
         lines.append(f"- **Detected topic:** `{o.intent}`")
         lines.append(f"- **Relevance:** {'★' * o.relevance_score}{'☆' * (5 - o.relevance_score)} ({o.relevance_score}/5)  |  **Score:** {o.score}")
         lines.append(f"- **Suggestion:** {action}")

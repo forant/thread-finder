@@ -17,6 +17,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from src.core.models import community_label
 from src.core.project import list_projects, load_project
 from src.core.store import ACTIONS_TAKEN, DECISIONS, DEFAULT_DB_PATH, ReviewStore
 
@@ -130,9 +131,7 @@ def _render_card(store: ReviewStore, project, row) -> None:
         top, side = st.columns([4, 1])
         with top:
             st.markdown(f"#### {emoji} {row['title']}")
-            meta = f"**{row['source']}**"
-            if sub:
-                meta += f" · r/{sub}"
+            meta = f"**{community_label(row['source'], sub)}**"
             meta += f" · score **{row['last_score']:g}**"
             if payload.get("relevance_score"):
                 meta += f" · relevance {payload['relevance_score']}/5"

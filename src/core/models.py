@@ -35,6 +35,22 @@ def normalize_url(url: str) -> str:
     return urlunparse((scheme, netloc, path, "", "", ""))
 
 
+def community_label(source: str, context: str) -> str:
+    """Human label for where a thread lives, per source (not Reddit-specific)."""
+    if not context:
+        return source
+    if source == "reddit":
+        return f"r/{context}"
+    if source == "stackexchange":
+        return f"{context} SE"
+    return f"{source} · {context}"
+
+
+def responses_label(source: str) -> str:
+    """What the 'num_comments' count means for this source."""
+    return "Answers" if source == "stackexchange" else "Comments"
+
+
 @dataclass
 class Thread:
     """A normalized public discussion item from any source.

@@ -12,9 +12,10 @@ worth a genuinely helpful reply.
 > read-only / data-use posture.
 
 The first configured topic profile follows indoor-cycling / training topics, but
-nothing in the core is topic- or Reddit-specific. New topic profiles are added as
-config; new platforms (YouTube, StackExchange, …) are added as a single source
-adapter. The review store and UI are generic across both.
+nothing in the core is topic- or source-specific. It ships with **two sources**
+(Reddit and Stack Exchange) whose results de-duplicate against each other; new
+topic profiles are added as config, and new platforms (YouTube, Hacker News, …) as
+a single source adapter. The review store and UI are generic across all of them.
 
 ## Setup
 
@@ -46,9 +47,24 @@ export REDDIT_USER_AGENT="thread-finder/0.1 by u/yourname"
 ```
 
 Read-only, no posting scope. Without credentials, Reddit returns 403 on its public
-endpoints; use `--sample` until your API access is set up. (Reddit has tightened
-Data API access — if your registration isn't approved, the same tool works against
-an open source like Stack Exchange instead, with no core changes.)
+endpoints; use `--sample` or the Stack Exchange source (below) until your API
+access is set up.
+
+### Stack Exchange (works out of the box, no credentials)
+
+Thread Finder also searches **Stack Exchange** Q&A sites (Bicycles SE, Physical
+Fitness SE) via their open API — no key required for light use, so it works
+immediately:
+
+```bash
+python gi.py scan stackexchange --project cycling   # or: daily --source stackexchange
+```
+
+Stack Exchange returns full metadata (post age, score, answer count), so its
+threads score on the same footing as Reddit threads and **de-duplicate against
+them** by stable id. Set `STACKEXCHANGE_KEY` for a higher quota; configure sites
+and terms under `sources.stackexchange` in the project YAML. It's a genuine second
+source (its own platform), enabled by default.
 
 ## Daily workflow
 
@@ -118,6 +134,7 @@ thread-finder/
     sources/                     # one adapter package per platform
       base.py                    #   Source interface + registry
       reddit/{client,scanner,parser}.py
+      stackexchange/{client,scanner,parser}.py   # Bicycles/Fitness SE via the open API
     projects/<id>/               # project-specific TOPIC logic (never imported by core)
       intent_rules.py            #   keyword topic classifier + reply angles
       scoring_rules.py           #   signal weights, thresholds, noise keywords
@@ -195,7 +212,7 @@ python -m unittest discover -s tests -p 'test_*.py'
 Covers topic classification, scoring/relevance, store deduplication, status
 persistence across runs, digest exclusion of dismissed/acted, resurfacing,
 decision-feedback persistence/validation/filtering/aggregates, and the daily +
-sample commands. 54 tests.
+sample commands, plus the Stack Exchange source. 63 tests.
 
 ## Out of scope (intentionally)
 

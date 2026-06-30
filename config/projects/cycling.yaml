@@ -25,8 +25,8 @@ resurface:
   comment_delta: 10       # comment count grew by at least this many
 
 # --- Sources -------------------------------------------------------------
-# Each source is an independent adapter. Reddit is the only one enabled now;
-# adding youtube / stackexchange later is purely additive.
+# Each source is an independent adapter. Threads found by different sources are
+# de-duplicated against each other via a stable id.
 sources:
   reddit:
     enabled: true
@@ -71,3 +71,16 @@ sources:
       - structured training
       - overtraining
       - interval training
+
+  # Stack Exchange Q&A sites (Bicycles SE, Physical Fitness SE). Open API — no
+  # key needed for light use (set STACKEXCHANGE_KEY for a higher quota). Returns
+  # full metadata (age, score, answer count), so these score like Reddit threads.
+  # Reuses the reddit query_terms unless you set query_terms here.
+  stackexchange:
+    enabled: true
+    sites:
+      - bicycles      # bicycles.stackexchange.com
+      - fitness       # fitness.stackexchange.com
+    sort: creation    # creation | activity | votes | relevance
+    pagesize: 20      # results per (site x term)
+    request_delay: 0.5
