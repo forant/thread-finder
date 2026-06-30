@@ -1,0 +1,95 @@
+{
+  "_comment": "Built-in example threads for `--sample` mode. No network/credentials needed. Used to demo and develop the pipeline; not real Reddit data.",
+  "threads": [
+    {
+      "id": "sample_ftp_zones",
+      "subreddit": "Zwift",
+      "title": "How should I set my training zones from my FTP?",
+      "body": "Just did a ramp test and got 250w. How do I turn that into power zones for structured workouts?",
+      "num_comments": 2,
+      "score": 8,
+      "age_hours": 1
+    },
+    {
+      "id": "sample_tr_vs_zwift",
+      "subreddit": "Zwift",
+      "title": "TrainerRoad vs Zwift for structured training — which should I pick?",
+      "body": "I'm time-crunched and want real progression, but also something that keeps me motivated indoors. Torn between the two.",
+      "num_comments": 6,
+      "score": 30,
+      "age_hours": 8
+    },
+    {
+      "id": "sample_ftp_no_pm",
+      "subreddit": "Velo",
+      "title": "How do I calculate my FTP without a power meter?",
+      "body": "Only have a heart rate strap and a dumb trainer. Is there any reliable way to estimate FTP?",
+      "num_comments": 3,
+      "score": 14,
+      "age_hours": 6
+    },
+    {
+      "id": "sample_tr_alt",
+      "subreddit": "TrainerRoad",
+      "title": "Looking for a cheaper alternative to TrainerRoad",
+      "body": "Love the structure but the price increase stings. What else gives genuinely adaptive plans?",
+      "num_comments": 12,
+      "score": 40,
+      "age_hours": 20
+    },
+    {
+      "id": "sample_smart_trainer",
+      "subreddit": "Zwift",
+      "title": "Best ERG mode smart trainer workouts for building threshold?",
+      "body": "Got a Wahoo Kickr. Want some good indoor cycling workouts aimed at FTP gains.",
+      "num_comments": 4,
+      "score": 11,
+      "age_hours": 3
+    },
+    {
+      "id": "sample_wkg_benchmark",
+      "subreddit": "cycling",
+      "title": "Is 3.2 W/kg good for a Cat 4 racer?",
+      "body": "Trying to figure out if my power to weight is competitive for racing.",
+      "num_comments": 47,
+      "score": 120,
+      "age_hours": 30
+    },
+    {
+      "id": "sample_recovery",
+      "subreddit": "triathlon",
+      "title": "Took a recovery ride today, still feeling fatigued — need a rest week?",
+      "body": "Three hard weeks in a row and my legs are cooked. Should I take a full rest week?",
+      "num_comments": 2,
+      "score": 9,
+      "age_hours": 4
+    },
+    {
+      "id": "sample_improve_wkg",
+      "subreddit": "Velo",
+      "title": "How do I improve my W/kg for climbing?",
+      "body": "Stuck at 3.0 w/kg. What's the realistic way to raise power to weight without crash dieting?",
+      "num_comments": 5,
+      "score": 18,
+      "age_hours": 10
+    },
+    {
+      "id": "sample_zone2",
+      "subreddit": "cycling",
+      "title": "Confused about zone 2 — am I going too hard?",
+      "body": "Everyone says ride easy but my heart rate creeps up. How do I know I'm actually in zone 2?",
+      "num_comments": 9,
+      "score": 22,
+      "age_hours": 14
+    },
+    {
+      "id": "sample_meme",
+      "subreddit": "cycling",
+      "title": "New bike day! Rate my setup 🚲",
+      "body": "Finally pulled the trigger, n+1 strikes again.",
+      "num_comments": 18,
+      "score": 200,
+      "age_hours": 10
+    }
+  ]
+}

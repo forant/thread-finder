@@ -1,0 +1,63 @@
+# Cycling — first configured topic profile for Thread Finder.
+# Declarative config. Topic logic lives in
+# src/projects/cycling/ (intent_rules, scoring_rules).
+
+id: cycling
+name: Cycling
+
+# Topics of interest (display only; the keyword logic lives in
+# src/projects/cycling/intent_rules.py).
+interests:
+  - Indoor cycling and structured training
+  - FTP, power/HR zones, W/kg
+  - Recovery, endurance, intervals
+  - Smart trainers and training apps
+
+# How the digest is rendered.
+digest:
+  min_score: 1.0          # hide threads below this relevance score
+  top_n: 50               # cap items shown (0 = no cap)
+
+# When may an already-reviewed/dismissed thread resurface in the digest?
+# Only when it changes materially since last seen.
+resurface:
+  score_delta: 2.0        # relevance score rose by at least this much
+  comment_delta: 10       # comment count grew by at least this many
+
+# --- Sources -------------------------------------------------------------
+# Each source is an independent adapter. Reddit is the only one enabled now;
+# adding youtube / stackexchange later is purely additive.
+sources:
+  reddit:
+    enabled: true
+    search:
+      sort: new           # new | relevance | top | comments
+      time: week          # hour | day | week | month | year | all
+      limit: 25           # results per (subreddit x term)
+      request_delay: 1.5  # seconds between requests (politeness / rate limits)
+
+    # Subreddits to scan. `note` is an optional informational reminder only.
+    communities:
+      - name: TrainerRoad
+      - name: Zwift
+      - name: Velo
+      - name: cycling
+      - name: bicycling
+      - name: triathlon
+      - name: MTB
+        note: "Indoor-cycling relevance is lower here."
+
+    # Configurable query terms (the scanner crosses these with each subreddit).
+    query_terms:
+      - FTP
+      - W/kg
+      - training plan
+      - adaptive training
+      - recovery ride
+      - zone 2
+      - TrainerRoad alternative
+      - TrainerRoad vs Zwift
+      - Zwift workouts
+      - indoor cycling workouts
+      - improve cycling fitness
+      - smart trainer workouts

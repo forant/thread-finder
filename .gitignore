@@ -1,0 +1,8 @@
+src/outputs/*.json
+src/outputs/*.md
+!src/outputs/.gitkeep
+__pycache__/
+*.pyc
+.venv/
+src/outputs/*.db
+src/outputs/*.db-*

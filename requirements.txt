@@ -1,0 +1,2 @@
+PyYAML>=6.0
+streamlit>=1.30        # only needed for the review UI (app.py)
