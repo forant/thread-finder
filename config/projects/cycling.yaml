@@ -46,6 +46,8 @@ sources:
       - name: triathlon
       - name: MTB
         note: "Indoor-cycling relevance is lower here."
+      - name: MountainBiking
+        note: "Indoor-cycling relevance is lower here."
 
     # Configurable query terms (the scanner crosses these with each subreddit).
     query_terms:
